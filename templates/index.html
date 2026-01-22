@@ -1,0 +1,555 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <i class="fas fa-graduation-cap"></i>
+            Centre de Formation 3
+        </h1>
+        <p class="hero-subtitle">
+            Gestion avancée des stagiaires et filières avec MongoDB
+        </p>
+        
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalStagiaires">--</h3>
+                    <p>Stagiaires</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-list-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalFilieres">--</h3>
+                    <p>Filieres</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="avgNote">--</h3>
+                    <p>Moyenne générale</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>MongoDB</h3>
+                    <p>Base NoSQL</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-actions">
+            <a href="{{ url_for('add_stagiaire_page') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus"></i> Ajouter un Stagiaire
+            </a>
+            
+            <a href="/api/stagiaires" class="btn btn-secondary btn-lg">
+                <i class="fas fa-list"></i> Voir la Liste
+            </a>
+            
+            <button onclick="loadSampleData()" class="btn btn-outline btn-lg">
+                <i class="fas fa-database"></i> Charger Données Test
+            </button>
+        </div>
+    </div>
+    
+    <div class="hero-image">
+        <div class="floating-icons">
+            <i class="fas fa-code floating-icon" style="top: 20%; left: 10%; animation-delay: 0s;"></i>
+            <i class="fas fa-database floating-icon" style="top: 40%; left: 80%; animation-delay: 1s;"></i>
+            <i class="fas fa-server floating-icon" style="top: 70%; left: 15%; animation-delay: 2s;"></i>
+            <i class="fas fa-chart-bar floating-icon" style="top: 60%; left: 70%; animation-delay: 3s;"></i>
+            <i class="fas fa-laptop-code floating-icon" style="top: 30%; left: 50%; animation-delay: 4s;"></i>
+        </div>
+    </div>
+</div>
+
+<div class="features">
+    <h2 class="section-title">
+        <i class="fas fa-star"></i> Fonctionnalités du Projet
+    </h2>
+    
+    <div class="features-grid">
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <h3>Base MongoDB</h3>
+            <p>Collection CentreFormation3 avec Stagiaires et Filieres</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check"></i> Embedding & Linking</li>
+                <li><i class="fas fa-check"></i> Indexation avancée</li>
+                <li><i class="fas fa-check"></i> Agrégations complexes</li>
+            </ul>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            <h3>CRUD Complet</h3>
+            <p>Opérations Create, Read, Update, Delete</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check"></i> Ajout stagiaires/filieres</li>
+                <li><i class="fas fa-check"></i> Modification données</li>
+                <li><i class="fas fa-check"></i> Suppression sécurisée</li>
+            </ul>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fas fa-filter"></i>
+            </div>
+            <h3>Filtres & Requêtes</h3>
+            <p>Recherche avancée avec MongoDB</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check"></i> Filtres multiples</li>
+                <li><i class="fas fa-check"></i> Projection de champs</li>
+                <li><i class="fas fa-check"></i> Tri, limit, skip</li>
+            </ul>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <h3>Manipulation Tableaux</h3>
+            <p>Gestion des compétences stagiaires</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check"></i> $push / $addToSet</li>
+                <li><i class="fas fa-check"></i> $pull / $pop</li>
+                <li><i class="fas fa-check"></i> Tableaux imbriqués</li>
+            </ul>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <h3>Agrégations</h3>
+            <p>Analyses statistiques avancées</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check"></i> Moyenne par filière</li>
+                <li><i class="fas fa-check"></i> Répartition stagiaires</li>
+                <li><i class="fas fa-check"></i> Statistiques détaillées</li>
+            </ul>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-icon">
+                <i class="fas fa-file-export"></i>
+            </div>
+            <h3>Export/Import</h3>
+            <p>Gestion des données en JSON</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check"></i> Export complet</li>
+                <li><i class="fas fa-check"></i> Import de données</li>
+                <li><i class="fas fa-check"></i> Format JSON standard</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <h2 class="section-title">
+        <i class="fas fa-bolt"></i> Actions Rapides
+    </h2>
+    
+    <div class="actions-grid">
+        <a href="/api/stagiaires?sort_by=note&sort_order=desc&limit=5" class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h3>Top 5 Notes</h3>
+            <p>Voir les meilleurs stagiaires</p>
+        </a>
+        
+        <a href="/api/stagiaires/stats/moyenne-filiere" class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Statistiques</h3>
+            <p>Moyennes par filière</p>
+        </a>
+        
+        <a href="/api/filieres" class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-list-ol"></i>
+            </div>
+            <h3>Liste Filieres</h3>
+            <p>Voir toutes les filières</p>
+        </a>
+        
+        <a href="/api/stagiaires/export" class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-download"></i>
+            </div>
+            <h3>Exporter</h3>
+            <p>Télécharger données JSON</p>
+        </a>
+    </div>
+</div>
+
+<div class="recent-activity">
+    <h2 class="section-title">
+        <i class="fas fa-history"></i> Activité Récente
+    </h2>
+    
+    <div class="activity-list" id="recentStagiaires">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i> Chargement des derniers stagiaires...
+        </div>
+    </div>
+</div>
+
+<style>
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+    color: white;
+    border-radius: 20px;
+    margin: 2rem auto;
+    max-width: 1200px;
+}
+
+.hero-content {
+    animation: slideInLeft 1s ease;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    color: #4cc9f0;
+}
+
+.stat-info h3 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.stat-info p {
+    margin: 0;
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn-lg {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+}
+
+.hero-image {
+    position: relative;
+    height: 300px;
+}
+
+.floating-icons {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.floating-icon {
+    position: absolute;
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.2);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.features {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    color: #4361ee;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #4361ee;
+    margin-bottom: 1rem;
+}
+
+.feature h3 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.feature p {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-list li {
+    margin: 0.5rem 0;
+    color: #555;
+}
+
+.feature-list .fa-check {
+    color: #2ecc71;
+    margin-right: 0.5rem;
+}
+
+.quick-actions {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.action-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.action-card:hover {
+    background: #4361ee;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.action-card:hover .action-icon {
+    color: white;
+}
+
+.action-icon {
+    font-size: 2.5rem;
+    color: #4361ee;
+    margin-bottom: 1rem;
+}
+
+.action-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.action-card p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+.recent-activity {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+}
+
+.activity-list {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadStats();
+    loadRecentStagiaires();
+});
+
+async function loadStats() {
+    try {
+        // Charger le nombre de stagiaires
+        const stagiairesResponse = await fetch('/api/stagiaires?limit=1');
+        const stagiairesData = await stagiairesResponse.json();
+        if (stagiairesData.success) {
+            document.getElementById('totalStagiaires').textContent = stagiairesData.total || '--';
+        }
+        
+        // Charger le nombre de filières
+        const filieresResponse = await fetch('/api/filieres');
+        const filieresData = await filieresResponse.json();
+        if (filieresData.success) {
+            document.getElementById('totalFilieres').textContent = filieresData.count || '--';
+        }
+        
+        // Calculer la moyenne générale
+        const statsResponse = await fetch('/api/stagiaires/stats/moyenne-filiere');
+        const statsData = await statsResponse.json();
+        if (statsData.success && statsData.stats.length > 0) {
+            const total = statsData.stats.reduce((sum, item) => sum + item.moyenne, 0);
+            const avg = total / statsData.stats.length;
+            document.getElementById('avgNote').textContent = avg.toFixed(2);
+        }
+    } catch (error) {
+        console.error('Erreur chargement stats:', error);
+    }
+}
+
+async function loadRecentStagiaires() {
+    try {
+        const response = await fetch('/api/stagiaires?sort_by=date_inscription&sort_order=desc&limit=5');
+        const data = await response.json();
+        
+        const activityList = document.getElementById('recentStagiaires');
+        
+        if (data.success && data.stagiaires.length > 0) {
+            let html = '<div class="table-responsive"><table class="activity-table">';
+            html += '<thead><tr><th>Nom</th><th>Prénom</th><th>Filière</th><th>Note</th><th>Type</th></tr></thead><tbody>';
+            
+            data.stagiaires.forEach(stagiaire => {
+                const filiere = stagiaire.filiere_embed?.nom || 'Linking';
+                const type = stagiaire.type || 'embedding';
+                const typeIcon = type === 'embedding' ? '<i class="fas fa-layer-group" title="Embedding"></i>' : 
+                               '<i class="fas fa-link" title="Linking"></i>';
+                
+                html += `
+                <tr>
+                    <td><strong>${stagiaire.nom}</strong></td>
+                    <td>${stagiaire.prenom}</td>
+                    <td>${filiere}</td>
+                    <td><span class="badge ${stagiaire.note >= 12 ? 'badge-success' : 'badge-warning'}">${stagiaire.note}/20</span></td>
+                    <td>${typeIcon}</td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table></div>';
+            activityList.innerHTML = html;
+        } else {
+            activityList.innerHTML = '<p class="no-data">Aucun stagiaire récent</p>';
+        }
+    } catch (error) {
+        console.error('Erreur chargement stagiaires récents:', error);
+        document.getElementById('recentStagiaires').innerHTML = 
+            '<p class="error">Erreur de chargement</p>';
+    }
+}
+
+async function loadSampleData() {
+    if (!confirm('Charger des données de test ? Cela ajoutera 10 stagiaires supplémentaires.')) {
+        return;
+    }
+    
+    try {
+        // Implémenter la fonction pour charger des données de test
+        alert('Fonctionnalité à implémenter');
+        // Recharger les stats après ajout
+        loadStats();
+        loadRecentStagiaires();
+    } catch (error) {
+        alert('Erreur: ' + error.message);
+    }
+}
+</script>
+{% endblock %}

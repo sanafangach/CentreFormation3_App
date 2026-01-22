@@ -1,0 +1,272 @@
+[
+  {
+    "_id": "695e4fbcbe97fce16408d158",
+    "nom": "karim",
+    "prenom": "samia",
+    "cin": "AB000001",
+    "email": "ahmed1@email.com",
+    "telephone": "0610000000",
+    "date_naissance": "1995-01-01T00:00:00",
+    "note": 14.5,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_info": {
+      "code": "DEV_WEB",
+      "nom": "Développement Web",
+      "filiere_id": "695e4fbcbe97fce16408d153"
+    },
+    "competences": [
+      "Python",
+      "JavaScript",
+      "HTML"
+    ],
+    "adresse": {
+      "ville": "Casablanca",
+      "quartier": "Anfa1",
+      "rue": "Rue 1",
+      "code_postal": 20000
+    },
+    "type": "embedding"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d159",
+    "nom": "Benali2",
+    "prenom": "Ahmed2",
+    "cin": "AB000002",
+    "email": "ahmed2@email.com",
+    "telephone": "0610000001",
+    "date_naissance": "1996-01-01T00:00:00",
+    "note": 12.5,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_info": {
+      "code": "RESEAUX",
+      "nom": "Réseaux Informatiques",
+      "filiere_id": "695e4fbcbe97fce16408d154"
+    },
+    "competences": [
+      "Python",
+      "JavaScript",
+      "HTML"
+    ],
+    "adresse": {
+      "ville": "Casablanca",
+      "quartier": "Anfa2",
+      "rue": "Rue 2",
+      "code_postal": 20001
+    },
+    "type": "embedding"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d15a",
+    "nom": "Benali3",
+    "prenom": "Ahmed3",
+    "cin": "AB000003",
+    "email": "ahmed3@email.com",
+    "telephone": "0610000002",
+    "date_naissance": "1997-01-01T00:00:00",
+    "note": 15.0,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_info": {
+      "code": "BDD",
+      "nom": "Base de Données",
+      "filiere_id": "695e4fbcbe97fce16408d155"
+    },
+    "competences": [
+      "Python",
+      "JavaScript",
+      "HTML"
+    ],
+    "adresse": {
+      "ville": "Casablanca",
+      "quartier": "Anfa3",
+      "rue": "Rue 3",
+      "code_postal": 20002
+    },
+    "type": "embedding"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d15b",
+    "nom": "Benali4",
+    "prenom": "Ahmed4",
+    "cin": "AB000004",
+    "email": "ahmed4@email.com",
+    "telephone": "0610000003",
+    "date_naissance": "1998-01-01T00:00:00",
+    "note": 17.5,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_info": {
+      "code": "SECU",
+      "nom": "Sécurité Informatique",
+      "filiere_id": "695e4fbcbe97fce16408d156"
+    },
+    "competences": [
+      "Java",
+      "C++",
+      "SQL"
+    ],
+    "adresse": {
+      "ville": "Casablanca",
+      "quartier": "Anfa4",
+      "rue": "Rue 4",
+      "code_postal": 20003
+    },
+    "type": "embedding"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d15c",
+    "nom": "Benali5",
+    "prenom": "Ahmed5",
+    "cin": "AB000005",
+    "email": "ahmed5@email.com",
+    "telephone": "0610000004",
+    "date_naissance": "1999-01-01T00:00:00",
+    "note": 20.0,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_info": {
+      "code": "IA",
+      "nom": "Intelligence Artificielle",
+      "filiere_id": "695e4fbcbe97fce16408d157"
+    },
+    "competences": [
+      "Java",
+      "C++",
+      "SQL"
+    ],
+    "adresse": {
+      "ville": "Casablanca",
+      "quartier": "Anfa5",
+      "rue": "Rue 5",
+      "code_postal": 20004
+    },
+    "type": "embedding"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d15d",
+    "nom": "Aaabidin",
+    "prenom": "fadwa",
+    "cin": "CD000006",
+    "email": "fatima6@email.com",
+    "telephone": "0620000005",
+    "date_naissance": "2003-03-15T00:00:00",
+    "note": 13.5,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_id": "695e4fbcbe97fce16408d153",
+    "competences": [
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "adresse": {
+      "ville": "Rabat",
+      "quartier": "Agdal6",
+      "rue": "Avenue 6",
+      "code_postal": 10005
+    },
+    "type": "linking"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d15e",
+    "nom": "Ahmed",
+    "prenom": "serser",
+    "cin": "CD000007",
+    "email": "fatima7@email.com",
+    "telephone": "0620000006",
+    "date_naissance": "2004-03-15T00:00:00",
+    "note": 15.0,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_id": "695e4fbcbe97fce16408d154",
+    "competences": [
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "adresse": {
+      "ville": "Rabat",
+      "quartier": "Agdal7",
+      "rue": "Avenue 7",
+      "code_postal": 10006
+    },
+    "type": "linking"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d15f",
+    "nom": "Alaoui8",
+    "prenom": "Fatima8",
+    "cin": "CD000008",
+    "email": "fatima8@email.com",
+    "telephone": "0620000007",
+    "date_naissance": "2005-03-15T00:00:00",
+    "note": 15.6,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_id": "695e4fbcbe97fce16408d155",
+    "competences": [
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "adresse": {
+      "ville": "Rabat",
+      "quartier": "Agdal8",
+      "rue": "Avenue 8",
+      "code_postal": 10007
+    },
+    "type": "linking"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d160",
+    "nom": "Alaoui9",
+    "prenom": "Fatima9",
+    "cin": "CD000009",
+    "email": "fatima9@email.com",
+    "telephone": "0620000008",
+    "date_naissance": "2006-03-15T00:00:00",
+    "note": 17.4,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_id": "695e4fbcbe97fce16408d156",
+    "competences": [
+      "Angular",
+      "Vue",
+      "Express"
+    ],
+    "adresse": {
+      "ville": "Rabat",
+      "quartier": "Agdal9",
+      "rue": "Avenue 9",
+      "code_postal": 10008
+    },
+    "type": "linking"
+  },
+  {
+    "_id": "695e4fbcbe97fce16408d161",
+    "nom": "fangach",
+    "prenom": "sana",
+    "cin": "CD000010",
+    "email": "fatima10@email.com",
+    "telephone": "0620000009",
+    "date_naissance": "2007-03-15T00:00:00",
+    "note": 17.5,
+    "date_inscription": "2026-01-07T13:21:16.971000",
+    "statut": "actif",
+    "filiere_id": "695e4fbcbe97fce16408d157",
+    "competences": [
+      "Angular",
+      "Vue",
+      "Express"
+    ],
+    "adresse": {
+      "ville": "Rabat",
+      "quartier": "Agdal10",
+      "rue": "Avenue 10",
+      "code_postal": 10009
+    },
+    "type": "linking"
+  }
+]

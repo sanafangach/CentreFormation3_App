@@ -1,0 +1,1248 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter Stagiaire{% endblock %}
+
+{% block extra_css %}
+<style>
+.form-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+    border-radius: 15px;
+}
+
+.form-header h1 {
+    margin-bottom: 0.5rem;
+    font-size: 2.2rem;
+}
+
+.form-header p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.form-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    background: white;
+    border-radius: 10px;
+    padding: 0.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.tab-button {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    background: none;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tab-button.active {
+    background: #4361ee;
+    color: white;
+}
+
+.tab-button:hover:not(.active) {
+    background: #f8f9fa;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #4361ee;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+
+.form-text {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.3rem;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+}
+
+.radio-group {
+    display: flex;
+    gap: 2rem;
+    margin-top: 0.5rem;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.radio-option input[type="radio"] {
+    width: auto;
+    margin: 0;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.competences-input {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.competences-input input {
+    flex: 1;
+}
+
+.btn-add {
+    background: #2ecc71;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.competences-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.competence-tag {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.competence-tag .remove {
+    cursor: pointer;
+    color: #e74c3c;
+    font-size: 0.8rem;
+}
+
+.note-slider {
+    margin-top: 1rem;
+}
+
+.note-value {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4361ee;
+    margin: 1rem 0;
+}
+
+.slider {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #e0e0e0;
+    border-radius: 4px;
+    outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #4361ee;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #4361ee;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* AJOUT: Styles pour les boutons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: white;
+    border: none;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #3a56d4, #2d0b8c);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+}
+
+.btn-reset {
+    background: #f8f9fa;
+    color: #666;
+    border: 2px solid #e0e0e0;
+}
+
+.btn-reset:hover {
+    background: #e9ecef;
+    border-color: #d0d0d0;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(108, 117, 125, 0.3);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid #f0f0f0;
+}
+
+/* AJOUT: Styles pour la navigation du formulaire */
+.form-navigation {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+.btn-submit {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.btn-reset {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.preview-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-top: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.preview-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.preview-card {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 2rem;
+    border-radius: 10px;
+    border-left: 5px solid #4361ee;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.preview-avatar {
+    width: 80px;
+    height: 80px;
+    background: #4361ee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+}
+
+.preview-info h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.preview-info p {
+    margin: 0.3rem 0 0 0;
+    color: #666;
+}
+
+.preview-note {
+    margin-left: auto;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #4361ee;
+}
+
+.preview-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.detail-icon {
+    color: #4361ee;
+    font-size: 1.2rem;
+}
+
+.detail-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.detail-value {
+    color: #666;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+}
+
+.loading.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-navigation {
+        flex-direction: column;
+    }
+    
+    .preview-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .preview-note {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1><i class="fas fa-user-plus"></i> Ajouter un Nouveau Stagiaire</h1>
+        <p>Remplissez le formulaire pour enregistrer un nouveau stagiaire dans la base de données</p>
+    </div>
+
+    <div class="form-tabs">
+        <button class="tab-button active" data-tab="info">
+            <i class="fas fa-info-circle"></i> Informations Personnelles
+        </button>
+        <button class="tab-button" data-tab="formation">
+            <i class="fas fa-graduation-cap"></i> Formation
+        </button>
+        <button class="tab-button" data-tab="competences">
+            <i class="fas fa-tools"></i> Compétences
+        </button>
+        <button class="tab-button" data-tab="preview">
+            <i class="fas fa-eye"></i> Aperçu
+        </button>
+    </div>
+
+    <form id="addStagiaireForm" novalidate>
+        <!-- Tab 1: Informations Personnelles -->
+        <div class="tab-content active" id="info-tab">
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i> Identité
+                </h2>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nom">
+                            <i class="fas fa-user"></i> Nom *
+                        </label>
+                        <input type="text" id="nom" name="nom" class="form-control" 
+                               placeholder="Entrez le nom">
+                        <div class="form-text">Ex: BENNANI</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="prenom">
+                            <i class="fas fa-user-tag"></i> Prénom *
+                        </label>
+                        <input type="text" id="prenom" name="prenom" class="form-control"
+                               placeholder="Entrez le prénom">
+                        <div class="form-text">Ex: Ahmed</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cin">
+                            <i class="fas fa-id-card"></i> CIN *
+                        </label>
+                        <input type="text" id="cin" name="cin" class="form-control"
+                               placeholder="Numéro CIN">
+                        <div class="form-text">Ex: AB123456</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="duree">
+                            <i class="fas fa-clock"></i> Durée (mois) *
+                        </label>
+                        <input type="number" id="duree" name="duree" class="form-control"
+                               placeholder="Ex: 6" min="1" max="24">
+                        <div class="form-text">Durée de la formation en mois</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email *
+                        </label>
+                        <input type="email" id="email" name="email" class="form-control"
+                               placeholder="email@exemple.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telephone">
+                            <i class="fas fa-phone"></i> Téléphone
+                        </label>
+                        <input type="tel" id="telephone" name="telephone" class="form-control"
+                               placeholder="06 XX XX XX XX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date_naissance">
+                            <i class="fas fa-birthday-cake"></i> Date de Naissance
+                        </label>
+                        <input type="date" id="date_naissance" name="date_naissance" 
+                               class="form-control" max="2005-01-01">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marker-alt"></i> Adresse
+                </h2>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="ville">
+                            <i class="fas fa-city"></i> Ville
+                        </label>
+                        <input type="text" id="ville" name="ville" class="form-control"
+                               placeholder="Ville">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quartier">
+                            <i class="fas fa-location-dot"></i> Quartier
+                        </label>
+                        <input type="text" id="quartier" name="quartier" class="form-control"
+                               placeholder="Quartier">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="code_postal">
+                            <i class="fas fa-mailbox"></i> Code Postal
+                        </label>
+                        <input type="text" id="code_postal" name="code_postal" class="form-control"
+                               placeholder="Code postal">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-navigation">
+                <button type="button" class="btn btn-secondary" onclick="nextTab('formation')">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 2: Formation -->
+        <div class="tab-content" id="formation-tab">
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Informations de Formation
+                </h2>
+                
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-layer-group"></i> Type d'Association
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="embedding" name="filiere_type" value="embedding" checked>
+                            <label for="embedding" class="radio-label">
+                                <i class="fas fa-layer-group"></i> Embedding
+                                <span class="form-text">(Données imbriquées)</span>
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="linking" name="filiere_type" value="linking">
+                            <label for="linking" class="radio-label">
+                                <i class="fas fa-link"></i> Linking
+                                <span class="form-text">(Référence par ID)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="embedding-section">
+                    <div class="form-group">
+                        <label for="filiere_code">
+                            <i class="fas fa-list-alt"></i> Filière (Embedding) *
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="filiere_code" name="filiere_code" class="form-control">
+                                <option value="" selected>Sélectionnez une filière</option>
+                                <!-- Rempli dynamiquement par JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="linking-section" style="display: none;">
+                    <div class="form-group">
+                        <label for="filiere_id">
+                            <i class="fas fa-link"></i> Filière ID (Linking)
+                        </label>
+                        <input type="text" id="filiere_id" name="filiere_id" class="form-control"
+                               placeholder="ID de la filière (ObjectId)">
+                        <div class="form-text">Format: 507f1f77bcf86cd799439011</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="note">
+                        <i class="fas fa-star"></i> Note
+                    </label>
+                    <div class="note-slider">
+                        <input type="range" id="note" name="note" class="slider" 
+                               min="0" max="20" step="0.5" value="10">
+                        <div class="note-value" id="noteValue">10.0</div>
+                    </div>
+                    <div class="form-text">Note sur 20</div>
+                </div>
+            </div>
+            
+            <div class="form-navigation">
+                <button type="button" class="btn btn-secondary" onclick="prevTab('info')">
+                    <i class="fas fa-arrow-left"></i> Précédent
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="nextTab('competences')">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 3: Compétences -->
+        <div class="tab-content" id="competences-tab">
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-tools"></i> Compétences
+                </h2>
+                
+                <div class="form-group">
+                    <label for="competence_input">
+                        <i class="fas fa-plus-circle"></i> Ajouter des compétences
+                    </label>
+                    <div class="competences-input">
+                        <input type="text" id="competence_input" class="form-control"
+                               placeholder="Ex: Python, JavaScript, React...">
+                        <button type="button" class="btn-add" onclick="addCompetence()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="form-text">Séparez par virgule ou ajoutez une par une</div>
+                </div>
+                
+                <div class="competences-list" id="competencesList">
+                    <!-- Compétences ajoutées apparaissent ici -->
+                </div>
+                
+                <input type="hidden" id="competences" name="competences" value="">
+            </div>
+            
+            <div class="form-navigation">
+                <button type="button" class="btn btn-secondary" onclick="prevTab('formation')">
+                    <i class="fas fa-arrow-left"></i> Précédent
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="nextTab('preview')">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab 4: Aperçu -->
+        <div class="tab-content" id="preview-tab">
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-eye"></i> Aperçu du Stagiaire
+                </h2>
+                
+                <div class="preview-card" id="previewCard">
+                    <div class="preview-header">
+                        <div class="preview-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="preview-info">
+                            <h3 id="previewName">Nom Prénom</h3>
+                            <p id="previewFiliere">Filière non sélectionnée</p>
+                        </div>
+                        <div class="preview-note" id="previewNote">10.0</div>
+                    </div>
+                    
+                    <div class="preview-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div>
+                                <div class="detail-label">CIN</div>
+                                <div class="detail-value" id="previewCIN">--</div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="detail-label">Email</div>
+                                <div class="detail-value" id="previewEmail">--</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="detail-label">Durée</div>
+                                <div class="detail-value" id="previewDuree">--</div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="detail-label">Téléphone</div>
+                                <div class="detail-value" id="previewPhone">--</div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <div class="detail-label">Ville</div>
+                                <div class="detail-value" id="previewVille">--</div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <div class="detail-label">Type</div>
+                                <div class="detail-value" id="previewType">embedding</div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div>
+                                <div class="detail-label">Compétences</div>
+                                <div class="detail-value" id="previewCompetences">Aucune</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-navigation">
+                <button type="button" class="btn btn-secondary" onclick="prevTab('competences')">
+                    <i class="fas fa-arrow-left"></i> Précédent
+                </button>
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-reset">
+                        <i class="fas fa-redo"></i> Réinitialiser
+                    </button>
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-save"></i> Enregistrer le Stagiaire
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner">
+                <i class="fas fa-spinner fa-spin fa-3x"></i>
+            </div>
+            <p>Enregistrement en cours...</p>
+        </div>
+    </form>
+</div>
+
+<script>
+let competences = [];
+let filieres = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('✅ Formulaire chargé');
+    
+    initTabs();
+    loadFilieres();
+    initLivePreview();
+    initForm();
+});
+
+function initTabs() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const tabId = button.dataset.tab;
+            
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+                if (content.id === `${tabId}-tab`) {
+                    content.classList.add('active');
+                }
+            });
+            
+            if (tabId === 'preview') {
+                updatePreview();
+            }
+        });
+    });
+}
+
+async function loadFilieres() {
+    try {
+        console.log('📡 Chargement des filières...');
+        const response = await fetch('/api/filieres');
+        
+        if (response.ok) {
+            const data = await response.json();
+            console.log('📦 Filières reçues:', data);
+            
+            if (data.success || data.filieres) {
+                filieres = data.filieres || data;
+                const select = document.getElementById('filiere_code');
+                
+                if (select) {
+                    select.innerHTML = '<option value="" selected>Sélectionnez une filière</option>';
+                    
+                    filieres.forEach(filiere => {
+                        const option = document.createElement('option');
+                        option.value = filiere.code || filiere._id;
+                        option.textContent = filiere.nom ? `${filiere.nom} (${filiere.code || ''})` : filiere;
+                        select.appendChild(option);
+                    });
+                }
+            }
+        }
+    } catch (error) {
+        console.warn('⚠️ Erreur chargement filières:', error);
+    }
+}
+
+function initLivePreview() {
+    const inputs = ['nom', 'prenom', 'cin', 'email', 'telephone', 'ville', 'filiere_code', 'note', 'duree'];    
+    inputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.addEventListener('input', updatePreview);
+    });
+    
+    document.querySelectorAll('input[name="filiere_type"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            if (this.value === 'embedding') {
+                document.getElementById('embedding-section').style.display = 'block';
+                document.getElementById('linking-section').style.display = 'none';
+            } else {
+                document.getElementById('embedding-section').style.display = 'none';
+                document.getElementById('linking-section').style.display = 'block';
+            }
+            updatePreview();
+        });
+    });
+    
+    const noteSlider = document.getElementById('note');
+    const noteValue = document.getElementById('noteValue');
+    if (noteSlider) {
+        noteSlider.addEventListener('input', function() {
+            noteValue.textContent = this.value;
+            updatePreview();
+        });
+    }
+}
+
+function addCompetence() {
+    const input = document.getElementById('competence_input');
+    const value = input.value.trim();
+    
+    if (value) {
+        value.split(',').map(c => c.trim()).filter(c => c).forEach(competence => {
+            if (competence && !competences.includes(competence)) {
+                competences.push(competence);
+            }
+        });
+        
+        updateCompetencesList();
+        input.value = '';
+        updatePreview();
+    }
+}
+
+function removeCompetence(index) {
+    competences.splice(index, 1);
+    updateCompetencesList();
+    updatePreview();
+}
+
+function updateCompetencesList() {
+    const list = document.getElementById('competencesList');
+    const hiddenInput = document.getElementById('competences');
+    
+    if (competences.length === 0) {
+        if (list) list.innerHTML = '<p style="color: #666; text-align: center;">Aucune compétence ajoutée</p>';
+        if (hiddenInput) hiddenInput.value = '';
+        return;
+    }
+    
+    if (list) {
+        list.innerHTML = competences.map((competence, index) => `
+            <div class="competence-tag">
+                ${competence}
+                <span class="remove" onclick="removeCompetence(${index})">
+                    <i class="fas fa-times"></i>
+                </span>
+            </div>`).join('');
+    }
+    
+    if (hiddenInput) hiddenInput.value = competences.join(',');
+}
+
+function updatePreview() {
+    const nom = document.getElementById('nom')?.value || 'Nom';
+    const prenom = document.getElementById('prenom')?.value || 'Prénom';
+    const cin = document.getElementById('cin')?.value || '--';
+    const email = document.getElementById('email')?.value || '--';
+    const telephone = document.getElementById('telephone')?.value || '--';
+    const ville = document.getElementById('ville')?.value || '--';
+    const note = document.getElementById('note')?.value || '10.0';
+    const duree = document.getElementById('duree')?.value || '--';
+    
+    const filiereTypeRadio = document.querySelector('input[name="filiere_type"]:checked');
+    const filiereType = filiereTypeRadio ? filiereTypeRadio.value : 'embedding';
+
+    if (document.getElementById('previewDuree')) {
+        document.getElementById('previewDuree').textContent = duree + ' mois';
+    }
+    
+    let filiere = 'Non sélectionnée';
+    
+    if (filiereType === 'embedding') {
+        const filiereCode = document.getElementById('filiere_code')?.value;
+        const filiereObj = filieres.find(f => f.code === filiereCode);
+        if (filiereObj) filiere = filiereObj.nom;
+    } else {
+        const filiereId = document.getElementById('filiere_id')?.value;
+        if (filiereId) filiere = `Linking (ID: ${filiereId.substring(0, 8)}...)`;
+    }
+    
+    if (document.getElementById('previewName')) document.getElementById('previewName').textContent = `${nom} ${prenom}`.toUpperCase();
+    if (document.getElementById('previewCIN')) document.getElementById('previewCIN').textContent = cin;
+    if (document.getElementById('previewEmail')) document.getElementById('previewEmail').textContent = email;
+    if (document.getElementById('previewPhone')) document.getElementById('previewPhone').textContent = telephone;
+    if (document.getElementById('previewVille')) document.getElementById('previewVille').textContent = ville;
+    if (document.getElementById('previewFiliere')) document.getElementById('previewFiliere').textContent = filiere;
+    if (document.getElementById('previewNote')) document.getElementById('previewNote').textContent = note;
+    if (document.getElementById('previewType')) document.getElementById('previewType').textContent = filiereType;
+    if (document.getElementById('previewCompetences')) {
+        document.getElementById('previewCompetences').textContent = 
+            competences.length > 0 ? competences.join(', ') : 'Aucune';
+    }
+    
+    const noteNum = parseFloat(note);
+    const noteElement = document.getElementById('previewNote');
+    if (noteElement) {
+        if (noteNum >= 16) noteElement.style.color = '#2ecc71';
+        else if (noteNum >= 12) noteElement.style.color = '#f39c12';
+        else noteElement.style.color = '#e74c3c';
+    }
+}
+
+function nextTab(tabName) { 
+    const btn = document.querySelector(`[data-tab="${tabName}"]`);
+    if (btn) btn.click(); 
+}
+
+function prevTab(tabName) { 
+    const btn = document.querySelector(`[data-tab="${tabName}"]`);
+    if (btn) btn.click(); 
+}
+
+function initForm() {
+    const form = document.getElementById('addStagiaireForm');
+    const loading = document.getElementById('loading');
+    
+    if (!form) {
+        console.error('❌ Formulaire non trouvé!');
+        return;
+    }
+    
+    console.log('✅ Formulaire initialisé');
+    
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        console.log('🟡 Soumission du formulaire...');
+        
+        // Validation
+        if (!validateForm()) {
+            console.log('❌ Validation échouée');
+            return;
+        }
+        
+        console.log('✅ Validation réussie');
+        
+        // Afficher le loading
+        if (loading) loading.classList.add('active');
+        
+        // Récupérer les données AVEC le bon format
+        const formData = new FormData(form);
+        const rawData = Object.fromEntries(formData.entries());
+        
+        // Préparer les données EXACTEMENT comme ton backend Flask les attend
+    const data = {
+    nom: rawData.nom,
+    prenom: rawData.prenom,
+    cin: rawData.cin,
+    email: rawData.email,
+    telephone: rawData.telephone || "",
+    duree: parseInt(rawData.duree),
+    note: parseFloat(rawData.note) || 0,
+    competences: competences,   // ARRAY
+    ville: rawData.ville || "",
+    quartier: rawData.quartier || "",
+    code_postal: rawData.code_postal || "",
+    filiere_type: rawData.filiere_type,
+    date_naissance: rawData.date_naissance || null
+};
+
+        
+        // Ajouter la filière selon le type
+        if (rawData.filiere_type === 'embedding') {
+            data.filiere_code = rawData.filiere_code;
+        } else if (rawData.filiere_type === 'linking') {
+            data.filiere_id = rawData.filiere_id;
+        }
+        
+        console.log('📤 Données à envoyer:', data);
+        console.log('🔍 Type de duree:', typeof data.duree, 'Valeur:', data.duree);
+        
+        try {
+            const backendURL = '/api/stagiaires/add';
+            
+            console.log(`📡 Envoi POST à: ${backendURL}`);
+            
+            const response = await fetch(backendURL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            console.log('📥 Réponse status:', response.status);
+            
+            const responseText = await response.text();
+            console.log('📄 Réponse texte:', responseText);
+            
+            try {
+                const result = JSON.parse(responseText);
+                console.log('📦 Réponse JSON:', result);
+                
+                if (response.ok && result.success) {
+                    alert('✅ Stagiaire ajouté avec succès!');
+                    
+                    // Réinitialiser
+                    form.reset();
+                    competences = [];
+                    updateCompetencesList();
+                    updatePreview();
+                    document.querySelector('[data-tab="info"]')?.click();
+                    
+                } else {
+                    // Afficher l'erreur spécifique
+                    let errorMsg = result.error || 'Erreur inconnue';
+                    
+                    if (errorMsg.includes("'duree'")) {
+                        errorMsg = "Erreur avec le champ 'duree'. Vérifie qu'il s'agit d'un nombre valide.";
+                    }
+                    
+                    alert('❌ ' + errorMsg);
+                }
+                
+            } catch (jsonError) {
+                console.error('❌ Erreur parsing JSON:', jsonError);
+                alert('❌ Réponse invalide du serveur. Vérifie la console.');
+            }
+            
+        } catch (error) {
+            console.error('❌ Erreur réseau:', error);
+            alert('❌ Erreur de connexion: ' + error.message);
+        } finally {
+            if (loading) loading.classList.remove('active');
+        }
+    });
+}
+
+function validateForm() {
+    console.log('🔍 Validation du formulaire...');
+    
+    const requiredFields = [
+        {id: 'nom', name: 'Nom'},
+        {id: 'prenom', name: 'Prénom'},
+        {id: 'cin', name: 'CIN'},
+        {id: 'email', name: 'Email'},
+        {id: 'duree', name: 'Durée'}
+    ];
+    
+    for (const field of requiredFields) {
+        const input = document.getElementById(field.id);
+        if (!input || !input.value.trim()) {
+            alert(`❌ Le champ "${field.name}" est requis`);
+            input?.focus();
+            return false;
+        }
+    }
+    
+    // Validation email
+    const email = document.getElementById('email').value;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert('❌ Veuillez entrer un email valide');
+        return false;
+    }
+    
+    // Validation duree (doit être un nombre entre 1 et 24)
+    const dureeInput = document.getElementById('duree');
+    const duree = parseInt(dureeInput.value);
+    if (isNaN(duree) || duree < 1 || duree > 24) {
+        alert('❌ La durée doit être un nombre entre 1 et 24 mois');
+        dureeInput.focus();
+        return false;
+    }
+    
+    // Validation filière
+    const filiereType = document.querySelector('input[name="filiere_type"]:checked').value;
+    if (filiereType === 'embedding') {
+        const filiereCode = document.getElementById('filiere_code').value;
+        if (!filiereCode || filiereCode === '') {
+            alert('❌ Veuillez sélectionner une filière');
+            return false;
+        }
+    } else if (filiereType === 'linking') {
+        const filiereId = document.getElementById('filiere_id').value;
+        if (!filiereId || filiereId === '') {
+            alert('❌ Veuillez entrer un ID de filière');
+            return false;
+        }
+    }
+    
+    console.log('✅ Tous les champs sont valides');
+    return true;
+}
+
+// Test simple
+window.testSimple = function() {
+    const testData = {
+        nom: 'TEST',
+        prenom: 'USER',
+        cin: 'TEST123',
+        email: 'test@test.com',
+        telephone: '0612345678',
+        duree: 6,
+        note: 15.5,
+        competences: 'Python,JavaScript',
+        ville: 'TestVille',
+        quartier: 'TestQuartier',
+        code_postal: '10000',
+        filiere_type: 'embedding',
+        filiere_code: filieres.length > 0 ? filieres[0].code : 'DEV101'
+    };
+    
+    console.log('🧪 Test simple:', testData);
+    
+    fetch('/api/stagiaires/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(testData)
+    })
+    .then(async r => {
+        const text = await r.text();
+        console.log('Status:', r.status, 'Response:', text);
+    })
+    .catch(e => console.error('Erreur:', e));
+};
+</script>
+{% endblock %}

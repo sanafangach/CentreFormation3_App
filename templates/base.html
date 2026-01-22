@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Formation 3 - {% block title %}Accueil{% endblock %}</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>CentreFormation</span>
+            </div>
+            
+            <!-- Menu -->
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+                    <i class="fas fa-home"></i> Accueil
+                </a></li>
+                
+                  <li><a href="{{ url_for('add_stagiaire_page') }}" class="nav-link {% if request.endpoint == 'add_stagiaire_page' %}active{% endif %}">
+                        <i class="fas fa-user-plus"></i> Ajouter Stagiaire
+                </a></li>   
+                
+                 <li><a href="{{ url_for('stagiaires_page') }}" class="nav-link {% if request.endpoint == 'stagiaires_page' %}active{% endif %}">
+                        <i class="fas fa-users"></i> Liste Stagiaires
+                 </a></li>
+           
+                    <div class="dropdown-menu">
+                        <a href="/api/stagiaires/stats/moyenne-filiere" class="dropdown-item">
+                            <i class="fas fa-chart-line"></i> Moyenne par Filière
+                        </a>
+                        <a href="/api/stagiaires/stats/count-filiere" class="dropdown-item">
+                            <i class="fas fa-chart-pie"></i> Répartition
+                        </a>
+                    </div>
+                </li>
+                
+                <li class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        <i class="fas fa-database"></i> Base de données
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="/api/stagiaires/export" class="dropdown-item">
+                            <i class="fas fa-download"></i> Exporter
+                        </a>
+                        <a href="#" class="dropdown-item" id="importBtn">
+                            <i class="fas fa-upload"></i> Importer
+                        </a>
+                        <a href="/api/status" class="dropdown-item">
+                            <i class="fas fa-info-circle"></i> Statut DB
+                        </a>
+                    </div>
+                </li>
+            </ul>
+            
+            <!-- Dark/Light Mode Toggle -->
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <i class="fas fa-{% if category == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                            {{ message }}
+                            <button class="alert-close"><i class="fas fa-times"></i></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <!-- Page Content -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> CentreFormation3</h3>
+                <p>Gestion des stagiaires et filières avec MongoDB</p>
+                <p>Projet académique - Groupe 3</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-envelope"></i> contact@centreformation3.ma</p>
+                <p><i class="fas fa-phone"></i> +212 5 XX XX XX XX</p>
+                <p><i class="fas fa-map-marker-alt"></i> Casablanca, Maroc</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Accueil</a>
+                <a href="/api/stagiaires"><i class="fas fa-users"></i> Stagiaires</a>
+                <a href="/api/filieres"><i class="fas fa-list-alt"></i> Filieres</a>
+                <a href="/api/status"><i class="fas fa-database"></i> Statut DB</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Technologies</h3>
+                <div class="tech-icons">
+                    <span class="tech-icon" title="Flask"><i class="fas fa-flask"></i></span>
+                    <span class="tech-icon" title="MongoDB"><i class="fas fa-database"></i></span>
+                    <span class="tech-icon" title="Python"><i class="fab fa-python"></i></span>
+                    <span class="tech-icon" title="HTML5"><i class="fab fa-html5"></i></span>
+                    <span class="tech-icon" title="CSS3"><i class="fab fa-css3-alt"></i></span>
+                    <span class="tech-icon" title="JavaScript"><i class="fab fa-js"></i></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Centre de Formation 3. Tous droits réservés. | 
+               <span id="dbStatus"><i class="fas fa-circle"></i> Base de données</span> | 
+               <span id="appVersion">Version 1.0.0</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Import Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-upload"></i> Importer des Stagiaires</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="importForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="jsonFile"><i class="fas fa-file-import"></i> Fichier JSON</label>
+                        <input type="file" id="jsonFile" name="file" accept=".json" required>
+                        <small class="form-text">Sélectionnez un fichier JSON contenant les données des stagiaires</small>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="replaceData" name="replace">
+                        <label for="replaceData">Remplacer les données existantes</label>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary modal-close">Annuler</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-upload"></i> Importer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    {% block extra_js %}{% endblock %}
+    
+    <script>
+        // Vérifier l'état de la base de données
+        async function checkDBStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                const statusElement = document.getElementById('dbStatus');
+                if (data.status === 'OK') {
+                    statusElement.innerHTML = '<i class="fas fa-circle" style="color: #2ecc71;"></i> DB Connectée';
+                } else {
+                    statusElement.innerHTML = '<i class="fas fa-circle" style="color: #e74c3c;"></i> DB Erreur';
+                }
+            } catch (error) {
+                console.error('Erreur de connexion DB:', error);
+            }
+        }
+        
+        // Vérifier au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            checkDBStatus();
+            
+            // Vérifier toutes les 30 secondes
+            setInterval(checkDBStatus, 30000);
+        });
+    </script>
+</body>
+</html>
